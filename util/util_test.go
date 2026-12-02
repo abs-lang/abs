@@ -130,3 +130,18 @@ func TestMapify(t *testing.T) {
 		t.Fatalf("number element not found")
 	}
 }
+
+func TestExpandPath(t *testing.T) {
+	got, err := ExpandPath("")
+	if err != nil || got != "" {
+		t.Fatalf("expected empty path, got (%q, %v)", got, err)
+	}
+	got, err = ExpandPath("/tmp/foo")
+	if err != nil || got != "/tmp/foo" {
+		t.Fatalf("expected unchanged path /tmp/foo, got (%q, %v)", got, err)
+	}
+	got, err = ExpandPath("~/sub")
+	if err != nil || got == "~/sub" || len(got) == 0 {
+		t.Fatalf("expected expanded home path, got (%q, %v)", got, err)
+	}
+}
